@@ -1,0 +1,182 @@
+<html>
+	<head>
+		<title> Project 21: Downtown Chicago VI </title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-light.min.css">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+
+	<body>
+		<article class="markdown-body page-rows">
+			<h1 class="title"><a href="../index.html" style="text-decoration: none; color: inherit;">My Photography Website</a></h1>
+		
+			<nav>
+				<ul>
+					<li><a href="../index.html">Home</a></li>
+					<li><a href="../AboutMe.html">About Me</a></li>
+					<li><a href="../Projects.html">Projects List</a></li>
+					<li><a href="../latest.html">Most Recent</a></li>
+				</ul>
+			</nav>
+			<hr>
+			<h2 class="title">Project 21: Downtown Chicago VI</h2>
+			<div class="row">
+				<div class="text text-full">
+					<p><em>November 26th, 2026</em> — Recently bought the Canon EF-S 24 mm F/2.8 prime lens. I heard somewhere that using a prime lens can help improve your composition. Being stuck with one focal length was definetly more challenging. I don't really like any of these as much as my previous photos but I hope to improve my composition eneough that I can take better photos. </p>
+				</div>
+			</div>
+			<br>
+			
+			<div class="photo-grid">
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3453.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/200<br>
+						Aperture: f/10<br>
+						ISO: 6400<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3460.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/200<br>
+						Aperture: f/3.5<br>
+						ISO: 100<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3465.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/200<br>
+						Aperture: f/2.8<br>
+						ISO: 320<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>				
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3474.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 125<br>
+						Aperture: f/2.8<br>
+						ISO: 200<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3482.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/200<br>
+						Aperture: f/2.8<br>
+						ISO: 320<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3492.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/200<br>
+						Aperture: f/3.2<br>
+						ISO: 1250<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3526.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/40<br>
+						Aperture: f/10<br>
+						ISO: 500<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+				
+				<div class="photo portrait">
+					<img src="../Photos/Project 21/IMG-3544.jpg">
+					<div class="photo-info">
+						<p>
+						Shutter Speed: 1/200<br>
+						Aperture: f/2.8<br>
+						ISO: 200<br>
+						Focal Length: 24 mm
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div id="photoModal" class="photo-modal">
+				<span class="modal-close">&times;</span>
+				<div class="modal-content">
+					<div class="modal-image-container">
+						<img id="modalImage" src="" alt="">
+					</div>
+					<div class="modal-text" id="modalText">
+					</div>
+				</div>
+			</div>
+
+		<footer>
+			© 2025 David Fernandez — All Rights Reserved
+		</footer>
+
+		</article>
+
+
+		<script>
+			const photos = document.querySelectorAll(".photo");
+			const modal = document.getElementById("photoModal");
+			const modalImage = document.getElementById("modalImage");
+			const modalText = document.getElementById("modalText");
+			const closeButton = document.querySelector(".modal-close");
+
+			photos.forEach(photo => {
+				photo.addEventListener("click", function() {
+					const image = photo.querySelector("img");
+					const info = photo.querySelector(".photo-info");
+					modalImage.src = image.src;
+					modalImage.alt = image.alt;
+					modalText.innerHTML = info.innerHTML;
+					modal.style.display = "flex";
+				});
+			});
+
+			closeButton.addEventListener("click", function() {
+				modal.style.display = "none";
+			});
+
+			modal.addEventListener("click", function(event) {
+				if (event.target === modal) {
+					modal.style.display = "none";
+				}
+			});
+
+			document.addEventListener("keydown", function(event) {
+				if (event.key === "Escape") {
+					modal.style.display = "none";
+				}
+			});
+		</script>
+	</body>
+</html>	
